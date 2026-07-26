@@ -1,20 +1,25 @@
+"use client";
+
 import React from "react";
 import type { Product } from "@/lib/types";
 import { formatWingspan } from "@/lib/format";
+import { useUI } from "@/lib/i18n";
 
 export default function ProductSpecs({ product }: { product: Product }) {
+  const t = useUI();
+  const s = t.product.specRows;
   const rows: [string, string | undefined][] = [
-    ["Spanwijdte", formatWingspan(product.wingspanMm)],
-    ["Lengte", product.lengthMm ? `${product.lengthMm} mm` : undefined],
-    ["Vliegklaar gewicht", product.flyingWeightGram ? `± ${product.flyingWeightGram} g` : undefined],
-    ["Motor", product.motor],
-    ["ESC", product.esc],
-    ["Servo's", product.servos],
-    ["Accu", product.battery],
-    ["Zender", product.transmitter],
-    ["Materiaal", product.material],
-    ["Ervaringsniveau", { beginner: "Beginner", advanced: "Gevorderd", expert: "Expert" }[product.skillLevel]],
-    ["Bouwvorm", product.buildType],
+    [s.spanwijdte, formatWingspan(product.wingspanMm)],
+    [s.lengte, product.lengthMm ? `${product.lengthMm} mm` : undefined],
+    [s.gewicht, product.flyingWeightGram ? `± ${product.flyingWeightGram} g` : undefined],
+    [s.motor, product.motor],
+    [s.esc, product.esc],
+    [s.servos, product.servos],
+    [s.accu, product.battery],
+    [s.zender, product.transmitter],
+    [s.materiaal, product.material],
+    [s.niveau, t.level[product.skillLevel]],
+    [s.bouwvorm, product.buildType],
   ];
   return (
     <table className="w-full text-sm">

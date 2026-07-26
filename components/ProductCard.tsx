@@ -8,12 +8,15 @@ import PlaneImage from "./PlaneImage";
 import { FulfillmentBadge, FulfillmentStatus } from "./FulfillmentBadge";
 import { formatPrice, formatWingspan } from "@/lib/format";
 import { useCart } from "@/lib/cart";
-
-const LEVEL_LABEL: Record<string, string> = { beginner: "Beginner", advanced: "Gevorderd", expert: "Expert" };
+import { useUI, useLang } from "@/lib/i18n";
+import { localizeProduct } from "@/lib/content-de";
 
 export default function ProductCard({ product }: { product: Product }) {
   const { add } = useCart();
+  const { lang } = useLang();
+  const t = useUI();
   const [fav, setFav] = useState(false);
+  const loc = localizeProduct(product, lang);
 
   return (
     <div className="group flex flex-col overflow-hidden rounded-card border border-line bg-surface shadow-card transition-shadow hover:shadow-cardhover">
@@ -23,7 +26,7 @@ export default function ProductCard({ product }: { product: Product }) {
         </div>
         <button
           onClick={() => setFav((v) => !v)}
-          aria-label={fav ? "Verwijder van favorieten" : "Voeg toe aan favorieten"}
+          aria-label="Favoriet"
           aria-pressed={fav}
           className="absolute right-2 top-2 z-10 grid h-8 w-8 place-items-center rounded-full bg-white/90 text-ink-soft shadow-sm hover:text-brand-orange"
         >
@@ -39,7 +42,7 @@ export default function ProductCard({ product }: { product: Product }) {
           <h3 className="line-clamp-2 font-head text-[15px] font-semibold text-ink group-hover:text-navy-800">
             {product.name}
           </h3>
-          <p className="mt-0.5 text-[12px] text-ink-soft">{product.shortDescription}</p>
+          <p className="mt-0.5 text-[12px] text-ink-soft">{loc.shortDescription}</p>
         </Link>
 
         <div className="mt-2 flex flex-wrap gap-1.5 text-[11px] text-ink-soft">
@@ -47,7 +50,7 @@ export default function ProductCard({ product }: { product: Product }) {
             <Ruler className="h-3 w-3" aria-hidden /> {formatWingspan(product.wingspanMm)}
           </span>
           <span className="inline-flex items-center gap-1 rounded border border-line bg-surface-soft px-1.5 py-0.5">
-            <Gauge className="h-3 w-3" aria-hidden /> {LEVEL_LABEL[product.skillLevel]}
+            <Gauge className="h-3 w-3" aria-hidden /> {t.level[product.skillLevel]}
           </span>
           <span className="rounded border border-line bg-surface-soft px-1.5 py-0.5">{product.buildType}</span>
         </div>
@@ -61,7 +64,7 @@ export default function ProductCard({ product }: { product: Product }) {
             <button
               onClick={() => add(product.id)}
               className="grid h-10 w-10 place-items-center rounded-btn bg-navy-900 text-white hover:bg-navy-800"
-              aria-label={`Voeg ${product.name} toe aan winkelmand`}
+              aria-label={t.card.inCart}
             >
               <ShoppingCart className="h-4 w-4" />
             </button>

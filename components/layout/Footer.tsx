@@ -1,19 +1,16 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import { Plane } from "lucide-react";
-
-const COLS = [
-  {
-    title: "Klantenservice",
-    links: ["Contact", "Verzending & levering", "Retourneren", "Garantie"],
-  },
-  {
-    title: "Informatie",
-    links: ["Over Tony", "Kieshulp", "Veelgestelde vragen", "Handleidingen", "Privacy & voorwaarden"],
-  },
-];
+import { useUI } from "@/lib/i18n";
 
 export default function Footer() {
+  const t = useUI();
+  const cols = [
+    { title: t.footer.colService, links: t.footer.service },
+    { title: t.footer.colInfo, links: t.footer.info },
+  ];
   return (
     <footer className="mt-16 bg-navy-950 text-white/80">
       <div className="container grid gap-8 py-12 md:grid-cols-4">
@@ -24,13 +21,10 @@ export default function Footer() {
             </span>
             <span className="font-head text-base font-bold text-white">Tony&rsquo;s RC Airplanes</span>
           </div>
-          <p className="max-w-xs text-sm">
-            Een familiebedrijf voor RC-vliegtuigen. Eerlijk advies, een zorgvuldig gekozen
-            assortiment en waar mogelijk persoonlijk getest door Tony.
-          </p>
+          <p className="max-w-xs text-sm">{t.footer.about}</p>
         </div>
 
-        {COLS.map((col) => (
+        {cols.map((col) => (
           <div key={col.title}>
             <p className="mb-3 font-semibold text-white">{col.title}</p>
             <ul className="space-y-2 text-sm">
@@ -44,19 +38,15 @@ export default function Footer() {
         ))}
 
         <div>
-          <p className="mb-3 font-semibold text-white">Volg Tony</p>
-          <p className="text-sm">
-            Sociale kanalen worden toegevoegd zodra ze live zijn.
-          </p>
-          <p className="mt-4 text-xs text-white/50">
-            tonysrcairplanes.nl · KvK 00000000 · btw NL000000000B00
-          </p>
+          <p className="mb-3 font-semibold text-white">{t.footer.colFollow}</p>
+          <p className="text-sm">{t.footer.followNote}</p>
+          <p className="mt-4 text-xs text-white/50">tonysrcairplanes.com · KvK 00000000 · btw NL000000000B00</p>
         </div>
       </div>
       <div className="border-t border-white/10">
         <div className="container flex flex-col items-start justify-between gap-2 py-4 text-xs text-white/50 sm:flex-row">
-          <span>© {new Date().getFullYear()} Tony&rsquo;s RC Airplanes — familiebedrijf.</span>
-          <span>Demo-omgeving · voorbeelddata, nog te vervangen vóór livegang.</span>
+          <span>© {new Date().getFullYear()} Tony&rsquo;s RC Airplanes — {t.footer.copyright}</span>
+          <span>{t.footer.demo}</span>
         </div>
       </div>
     </footer>

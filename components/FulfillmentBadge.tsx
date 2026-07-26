@@ -1,31 +1,35 @@
+"use client";
+
 import React from "react";
 import { Check, Truck, Package } from "lucide-react";
 import type { FulfillmentInfo } from "@/lib/types";
-import { FULFILLMENT, deliveryText } from "@/lib/fulfillment";
+import { FULFILLMENT } from "@/lib/fulfillment";
+import { useUI } from "@/lib/i18n";
 
 export function FulfillmentBadge({ info }: { info: FulfillmentInfo }) {
-  const preset = FULFILLMENT[info.type];
+  const t = useUI();
+  const style = FULFILLMENT[info.type];
   return (
-    <span className={`inline-flex items-center rounded px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${preset.badgeClass}`}>
-      {preset.badgeLabel}
+    <span className={`inline-flex items-center rounded px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${style.badgeClass}`}>
+      {t.ful[info.type].badge}
     </span>
   );
 }
 
-// Korte statusregel onder een productkaart / bij de prijs.
 export function FulfillmentStatus({ info }: { info: FulfillmentInfo }) {
-  const preset = FULFILLMENT[info.type];
+  const t = useUI();
+  const style = FULFILLMENT[info.type];
   if (info.type === "own_stock") {
     return (
-      <span className={`inline-flex items-center gap-1 text-[13px] font-semibold ${preset.textClass}`}>
-        <Check className="h-4 w-4" aria-hidden /> Op voorraad
+      <span className={`inline-flex items-center gap-1 text-[13px] font-semibold ${style.textClass}`}>
+        <Check className="h-4 w-4" aria-hidden /> {t.stockLabel}
       </span>
     );
   }
   const Icon = info.type === "wholesaler" ? Truck : Package;
   return (
-    <span className={`inline-flex items-center gap-1 text-[13px] font-medium ${preset.textClass}`}>
-      <Icon className="h-4 w-4" aria-hidden /> {deliveryText(info.estimatedDeliveryMinDays, info.estimatedDeliveryMaxDays)}
+    <span className={`inline-flex items-center gap-1 text-[13px] font-medium ${style.textClass}`}>
+      <Icon className="h-4 w-4" aria-hidden /> {t.delivery(info.estimatedDeliveryMinDays, info.estimatedDeliveryMaxDays)}
     </span>
   );
 }

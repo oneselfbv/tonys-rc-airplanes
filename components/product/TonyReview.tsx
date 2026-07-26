@@ -1,7 +1,11 @@
+"use client";
+
 import React from "react";
 import { Plane, Info } from "lucide-react";
 import type { Product } from "@/lib/types";
 import { formatWingspan } from "@/lib/format";
+import { useUI, useLang } from "@/lib/i18n";
+import { localizeProduct } from "@/lib/content-de";
 
 function ScoreBar({ label, value }: { label: string; value: number }) {
   return (
@@ -15,11 +19,13 @@ function ScoreBar({ label, value }: { label: string; value: number }) {
   );
 }
 
-const LEVEL_LABEL: Record<string, string> = { beginner: "Beginner", advanced: "Gevorderd", expert: "Expert" };
-
 export default function TonyReview({ product }: { product: Product }) {
-  if (product.testedByTony && product.tonyReview) {
-    const r = product.tonyReview;
+  const t = useUI();
+  const { lang } = useLang();
+  const loc = localizeProduct(product, lang);
+
+  if (product.testedByTony && loc.tonyReview) {
+    const r = loc.tonyReview;
     return (
       <section className="rounded-card border border-line bg-surface p-5">
         <div className="grid gap-6 md:grid-cols-[1fr_auto]">
@@ -28,34 +34,34 @@ export default function TonyReview({ product }: { product: Product }) {
               <span className="grid h-12 w-12 place-items-center rounded-full bg-navy-900 text-white">
                 <Plane className="h-5 w-5" aria-hidden />
               </span>
-              <h2 className="font-head text-xl font-bold text-ink">Tony&rsquo;s oordeel</h2>
+              <h2 className="font-head text-xl font-bold text-ink">{t.product.tonyTitle}</h2>
             </div>
             <p className="mt-3 max-w-xl text-[15px] italic text-ink">&ldquo;{r.summary}&rdquo;</p>
 
             <div className="mt-5 max-w-md space-y-2">
-              <ScoreBar label="Stabiliteit" value={r.stability} />
-              <ScoreBar label="Snelheid" value={r.speed} />
-              <ScoreBar label="Wendbaarheid" value={r.agility} />
-              <ScoreBar label="Duurzaamheid" value={r.durability} />
+              <ScoreBar label={t.product.stability} value={r.stability} />
+              <ScoreBar label={t.product.speed} value={r.speed} />
+              <ScoreBar label={t.product.agility} value={r.agility} />
+              <ScoreBar label={t.product.durability} value={r.durability} />
             </div>
 
             <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-2 text-sm sm:grid-cols-4">
-              <div><dt className="text-ink-soft">Niveau</dt><dd className="font-semibold text-ink">{LEVEL_LABEL[product.skillLevel]}</dd></div>
-              <div><dt className="text-ink-soft">Vliegtijd</dt><dd className="font-semibold text-ink">{product.flightTimeMin ? `± ${product.flightTimeMin} min` : "—"}</dd></div>
-              <div><dt className="text-ink-soft">Bouwvorm</dt><dd className="font-semibold text-ink">{product.buildType}</dd></div>
-              <div><dt className="text-ink-soft">Spanwijdte</dt><dd className="font-semibold text-ink">{formatWingspan(product.wingspanMm)}</dd></div>
+              <div><dt className="text-ink-soft">{t.product.niveau}</dt><dd className="font-semibold text-ink">{t.level[product.skillLevel]}</dd></div>
+              <div><dt className="text-ink-soft">{t.product.vliegtijd}</dt><dd className="font-semibold text-ink">{product.flightTimeMin ? `± ${product.flightTimeMin} min` : "—"}</dd></div>
+              <div><dt className="text-ink-soft">{t.product.bouwvorm}</dt><dd className="font-semibold text-ink">{product.buildType}</dd></div>
+              <div><dt className="text-ink-soft">{t.product.spanwijdte}</dt><dd className="font-semibold text-ink">{formatWingspan(product.wingspanMm)}</dd></div>
             </dl>
           </div>
 
           <div className="flex flex-row items-center gap-4 md:flex-col md:justify-center md:border-l md:border-line md:pl-6">
             <div className="text-center">
               <div className="font-head text-3xl font-bold text-ink">{r.overall.toFixed(1)}</div>
-              <div className="text-xs text-ink-soft">van de 10</div>
+              <div className="text-xs text-ink-soft">{t.product.outOf}</div>
             </div>
             <div className="text-sm">
-              <p className="text-ink-soft">Sterkste punt</p>
+              <p className="text-ink-soft">{t.product.strongPoint}</p>
               <p className="font-semibold text-ink">{r.strongPoint}</p>
-              <p className="mt-2 text-ink-soft">Aandachtspunt</p>
+              <p className="mt-2 text-ink-soft">{t.product.watchOut}</p>
               <p className="font-semibold text-ink">{r.watchOut}</p>
             </div>
           </div>
@@ -70,12 +76,9 @@ export default function TonyReview({ product }: { product: Product }) {
         <span className="grid h-10 w-10 place-items-center rounded-full bg-blue-100 text-navy-800">
           <Info className="h-5 w-5" aria-hidden />
         </span>
-        <h2 className="font-head text-lg font-bold text-ink">Onze productsamenvatting</h2>
+        <h2 className="font-head text-lg font-bold text-ink">{t.product.summaryTitle}</h2>
       </div>
-      <p className="mt-3 max-w-2xl text-sm text-ink-soft">
-        Tony heeft dit model nog niet zelf getest. Deze samenvatting is gebaseerd op de
-        productspecificaties en informatie van de leverancier: {product.description}
-      </p>
+      <p className="mt-3 max-w-2xl text-sm text-ink-soft">{t.product.notTested}{loc.description}</p>
     </section>
   );
 }

@@ -1,19 +1,22 @@
+"use client";
+
 import React from "react";
 import { ShieldCheck, Users, CalendarClock, Package, Truck } from "lucide-react";
 import type { FulfillmentInfo } from "@/lib/types";
-import { FULFILLMENT } from "@/lib/fulfillment";
+import { useUI } from "@/lib/i18n";
 
 export default function TrustRow({ fulfillment }: { fulfillment?: FulfillmentInfo }) {
+  const t = useUI();
   const first =
     fulfillment && fulfillment.type !== "own_stock"
-      ? { icon: Truck, label: FULFILLMENT[fulfillment.type].customerLabel }
-      : { icon: Package, label: "Uit eigen voorraad verzonden" };
+      ? { icon: Truck, label: t.ful[fulfillment.type].customer }
+      : { icon: Package, label: t.trust.voorraad };
 
   const items = [
     first,
-    { icon: ShieldCheck, label: "Waar mogelijk zelf getest" },
-    { icon: Users, label: "Persoonlijke hulp bij je keuze" },
-    { icon: CalendarClock, label: "14 dagen bedenktijd" },
+    { icon: ShieldCheck, label: t.trust.getest },
+    { icon: Users, label: t.trust.hulp },
+    { icon: CalendarClock, label: t.trust.bedenktijd },
   ];
 
   return (

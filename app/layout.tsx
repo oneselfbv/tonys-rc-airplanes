@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { CartProvider } from "@/lib/cart";
+import { LangProvider } from "@/lib/i18n";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import DemoBanner from "@/components/DemoBanner";
@@ -33,12 +34,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
-        <CartProvider>
-          <DemoBanner />
-          <Header />
-          <main id="main">{children}</main>
-          <Footer />
-        </CartProvider>
+        <LangProvider>
+          <CartProvider>
+            <DemoBanner />
+            <Header />
+            <main id="main">{children}</main>
+            <Footer />
+          </CartProvider>
+        </LangProvider>
       </body>
     </html>
   );
